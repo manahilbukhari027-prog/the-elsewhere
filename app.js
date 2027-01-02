@@ -88,6 +88,7 @@ async function save(status){
 $('#draft').onclick=()=>save('draft');
 $('#publish').onclick=()=>save('published');
 $('#fresh').onclick=clear;
+$('#journalWrite').onclick=()=>{$('#kind').value='journal';$('#desk').scrollIntoView({behavior:'smooth'});if(!user){say('Sign in or create an account first. Your Journal editor will be ready here.')}else{$('#title').focus();say('You are writing for the Journal. Add a title and your words, then Save draft or Publish.')}};
 $('#files').onchange=()=>{const names=[...$('#files').files].map(f=>f.name+' ('+(f.size/1024/1024).toFixed(1)+' MB)').join(' · ');$('#fileNames').textContent=names||'No files selected.'};
 $('#files').addEventListener('change',()=>{if($('#files').files.length>5)say('Choose no more than 5 files.')});
 async function reports(){
